@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зертханалық жұмыс №7–8</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Зертханалық жұмыс №7–8</h1>
+    <p>Express + MySQL (Sequelize) және MongoDB (Mongoose, MongoClient)</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="students">Студенттер · Sequelize</button>
+    <button class="tab" data-tab="notes">Жазбалар · Mongoose</button>
+    <button class="tab" data-tab="tasks">Тапсырмалар · MongoClient</button>
+  </nav>
+
+  <div id="message" class="message" hidden></div>
+
+  <!-- Sequelize: /api/students -->
+  <section id="students" class="panel">
+    <form id="studentForm">
+      <input type="hidden" name="id">
+      <label>Аты <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Жасы <input name="age" type="number" required></label>
+      <div class="buttons">
+        <button type="submit">Сақтау</button>
+        <button type="reset" class="secondary">Тазалау</button>
+      </div>
+    </form>
+    <table>
+      <thead><tr><th>ID</th><th>Аты</th><th>Email</th><th>Жасы</th><th>Курстар</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Mongoose: /api/notes -->
+  <section id="notes" class="panel" hidden>
+    <form id="noteForm">
+      <input type="hidden" name="id">
+      <label>Студент аты <input name="studentName" required></label>
+      <label>Мәтін <input name="text" required></label>
+      <div class="buttons">
+        <button type="submit">Сақтау</button>
+        <button type="reset" class="secondary">Тазалау</button>
+      </div>
+    </form>
+    <table>
+      <thead><tr><th>Студент</th><th>Мәтін</th><th>Құрылған уақыты</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- MongoClient: /api/mongo/tasks -->
+  <section id="tasks" class="panel" hidden>
+    <form id="taskForm">
+      <input type="hidden" name="id">
+      <label>Тапсырма <input name="title" required></label>
+      <label class="check"><input name="done" type="checkbox"> Орындалды</label>
+      <div class="buttons">
+        <button type="submit">Сақтау</button>
+        <button type="reset" class="secondary">Тазалау</button>
+      </div>
+    </form>
+    <table>
+      <thead><tr><th>Тапсырма</th><th>Күйі</th><th>Құрылған уақыты</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

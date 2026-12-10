@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMarket</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/">EduMarket</a>
+      <nav class="menu">
+        <button type="button" class="link" id="navProfile">Профиль</button>
+        <span id="userInfo" hidden></span>
+        <span id="topRole" class="role">Гость</span>
+        <button type="button" class="btn" id="topAuth">Войти</button>
+        <button type="button" class="btn btn-gray" id="topLogout" hidden>Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="title-row">
+      <h1>Каталог товаров</h1>
+      <button type="button" class="btn admin-only" id="createButton" hidden>Добавить товар</button>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="searchInput" placeholder="Поиск..." aria-label="Поиск товаров" />
+      <select id="categorySelect" aria-label="Категория"><option value="all">Все категории</option></select>
+    </div>
+
+    <table class="products">
+      <thead>
+        <tr><th>Название</th><th>Категория</th><th>Описание</th><th>Цена</th><th>Количество</th><th class="admin-only" hidden>Действия</th></tr>
+      </thead>
+      <tbody id="productGrid"><tr><td colspan="6">Загрузка...</td></tr></tbody>
+    </table>
+    <p class="muted" id="foundCount"></p>
+  </main>
+
+  <footer class="footer container">Лабораторная работа №9–10 · Node.js, Express, JWT</footer>
+
+  <div class="modal-backdrop" id="authOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close" type="button" data-close="authOverlay" aria-label="Закрыть">×</button>
+      <h2 id="authTitle">Вход</h2>
+      <div class="tabs"><button class="tab active" id="loginTab" type="button">Вход</button><button class="tab" id="registerTab" type="button">Регистрация</button></div>
+      <form id="authForm">
+        <div id="nameRow" hidden><label for="authName">Имя</label><input id="authName" autocomplete="name" maxlength="80" /></div>
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required />
+        <label for="authPassword">Пароль</label>
+        <input id="authPassword" type="password" minlength="8" autocomplete="current-password" required />
+        <p class="muted" id="roleInfo" hidden>Новый пользователь получает роль customer.</p>
+        <button type="submit" id="authSubmit" class="btn">Войти</button>
+      </form>
+      <p class="muted" id="demoAccounts">Тестовые аккаунты: <button type="button" class="link" id="demoCustomer">customer</button>, <button type="button" class="link" id="demoAdmin">admin</button></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button class="close" type="button" data-close="profileOverlay" aria-label="Закрыть">×</button>
+      <h2 id="profileTitle">Профиль</h2>
+      <table class="info">
+        <tr><td>Имя</td><td id="profileName">—</td></tr>
+        <tr><td>Email</td><td id="profileEmail">—</td></tr>
+        <tr><td>Роль</td><td id="profileRole">—</td></tr>
+        <tr><td>ID</td><td id="profileId">—</td></tr>
+        <tr><td>Дата регистрации</td><td id="profileDate">—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="productOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="productTitle">
+      <button class="close" type="button" data-close="productOverlay" aria-label="Закрыть">×</button>
+      <h2 id="productTitle">Добавить товар</h2>
+      <form id="productForm">
+        <label for="productName">Название</label>
+        <input id="productName" maxlength="100" required />
+        <label for="productCategory">Категория</label>
+        <select id="productCategory"><option>Канцтовары</option><option>Аксессуары</option><option>Электроника</option><option>Другое</option></select>
+        <label for="productPrice">Цена (₸)</label>
+        <input type="number" id="productPrice" min="1" max="100000000" step="1" required />
+        <label for="productStock">Количество</label>
+        <input type="number" id="productStock" min="0" max="1000000" step="1" required />
+        <label for="productDescription">Описание</label>
+        <textarea id="productDescription" rows="3" maxlength="300"></textarea>
+        <button type="submit" class="btn" id="productSubmit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="messages" aria-live="polite"></div>
+</body>
+</html>

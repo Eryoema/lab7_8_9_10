@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #f2f2f2;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Шапка */
+.header {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 55px;
+}
+
+.logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu .link {
+  color: #fff;
+}
+
+.role {
+  background: #34495e;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+/* Кнопки */
+.btn {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+}
+
+.btn-gray {
+  background: #7f8c8d;
+}
+
+.btn-gray:hover {
+  background: #6c7a7b;
+}
+
+.btn-red {
+  background: #e74c3c;
+}
+
+.btn-red:hover {
+  background: #c0392b;
+}
+
+.btn-small {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2980b9;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+/* Каталог */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filters input {
+  flex: 1;
+}
+
+input,
+select,
+textarea {
+  padding: 7px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.products {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.products th,
+.products td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.products th {
+  background: #ecf0f1;
+}
+
+.products tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.products td:nth-child(4),
+.products td.actions {
+  white-space: nowrap;
+}
+
+.muted {
+  color: #777;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 30px;
+  padding: 15px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Модальные окна */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 4px;
+  max-height: 95vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal label {
+  margin: 8px 0 4px;
+  font-size: 14px;
+}
+
+.modal form .btn {
+  margin-top: 15px;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab.active {
+  border-bottom: 2px solid #3498db;
+  font-weight: bold;
+}
+
+.info {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info td {
+  border-bottom: 1px solid #eee;
+  padding: 6px 4px;
+  word-break: break-all;
+}
+
+.info td:first-child {
+  color: #777;
+  width: 40%;
+}
+
+/* Сообщения */
+.messages {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+}
+
+.toast {
+  background: #27ae60;
+  color: #fff;
+  padding: 10px 14px;
+  margin-top: 8px;
+  border-radius: 3px;
+  white-space: pre-line;
+  max-width: 320px;
+}
+
+.toast.error {
+  background: #e74c3c;
+}
+
+@media (max-width: 650px) {
+  .menu #topRole,
+  .products th:nth-child(3),
+  .products td:nth-child(3) {
+    display: none;
+  }
+}

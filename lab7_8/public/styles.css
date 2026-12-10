@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 24px 16px 48px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+header h1 { margin: 0 0 4px; font-size: 26px; }
+header p { margin: 0 0 20px; color: #616e7c; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  background: #fff; color: #3e4c59; border: 1px solid #cbd2d9;
+}
+.tab.active { background: #2f6fde; color: #fff; border-color: #2f6fde; }
+
+.panel { background: #fff; border: 1px solid #e4e7eb; border-radius: 10px; padding: 20px; }
+
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 20px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #52606d; }
+label.check { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+input:not([type="checkbox"]) {
+  padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 14px; min-width: 180px;
+}
+input:focus { outline: 2px solid #2f6fde33; border-color: #2f6fde; }
+.buttons { display: flex; gap: 8px; }
+
+button {
+  padding: 8px 14px; border: 1px solid transparent; border-radius: 6px;
+  font-size: 14px; cursor: pointer; background: #2f6fde; color: #fff;
+}
+button:hover { filter: brightness(0.95); }
+button.secondary { background: #fff; color: #3e4c59; border-color: #cbd2d9; }
+button.danger { background: #fff; color: #c62828; border-color: #ef9a9a; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e4e7eb; }
+th { color: #616e7c; font-weight: 600; font-size: 13px; }
+td.actions { display: flex; gap: 6px; justify-content: flex-end; }
+td.actions button { padding: 5px 10px; font-size: 13px; }
+td.empty { color: #9aa5b1; text-align: center; }
+
+.message { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.message.ok { background: #e3f9e5; color: #1f6f30; }
+.message.error { background: #ffebee; color: #b71c1c; }
